@@ -17,9 +17,10 @@ class HomeController extends Controller
             'title' => 'Home',
             'hero' => Hero::all(),
             'terlaris' => Produk::select('produk.*', 'harga.harga')->leftJoin('harga', 'produk.id', '=', 'harga.produk_id')->where('harga.delivery_id', 1)->where('status', 'ON')->where('hapus', 0)->where('terlaris', 1)->groupBy('produk.id')->orderBy('possition', 'ASC')->get(),
-            'kombo' => Produk::select('produk.*', 'harga.harga')->leftJoin('harga', 'produk.id', '=', 'harga.produk_id')->where('harga.delivery_id', 1)->where('status', 'ON')->where('hapus', 0)->where('kategori_id', 5)->where('harga.harga', '>=', 1)->groupBy('produk.id')->orderBy('possition', 'ASC')->get(),
+            'kombo' => Produk::select('produk.*', 'harga.harga')->leftJoin('harga', 'produk.id', '=', 'harga.produk_id')->where('harga.delivery_id', 1)->where('status', 'ON')->where('hapus', 0)->whereIn('kategori_id', [5, 8])->where('harga.harga', '>=', 1)->groupBy('produk.id')->orderBy('possition', 'ASC')->take(3)->get(),
             'promo' => Promo::all(),
             'menu' => Produk::select('produk.*', 'harga.harga')->leftJoin('harga', 'produk.id', '=', 'harga.produk_id')->where('harga.delivery_id', 1)->where('status', 'ON')->where('hapus', 0)->groupBy('produk.id')->orderBy('possition', 'ASC')->take(8)->get(),
+            'kategori' => Kategori::whereNotIn('id', [9, 10])->orderBy('possition', 'ASC')->get(),
         ]);
     }
 

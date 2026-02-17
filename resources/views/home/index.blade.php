@@ -1,1506 +1,785 @@
 @extends('template.master')
+
 @section('content')
-    <!-- Hero Section Start -->
-    <section class="hero-section">
-        <div class="swiper hero-slider">
-            <div class="swiper-wrapper">
-                @foreach ($hero as $hr)
-                    <div class="swiper-slide">
-                        <div class="hero-1 bg-cover" style="background-image: url('kebab/img/hero/hero-bg.jpg');">
-                            <div class="chilii-shape" data-animation="fadeInUp" data-delay="2.1s">
-                                <img src="{{ asset('kebab') }}/img/hero/chilli-shape.png" alt="shape-img">
+    <div class="page-content-wrapper">
+        <!-- Search Form-->
+        <!-- Search Form-->
+        {{-- <div class="container">
+            <div class="search-form pt-3 rtl-flex-d-row-r">
+                <form action="#" method="">
+                    <input class="form-control" type="search" placeholder="Search in Suha">
+                    <button type="submit"><i class="ti ti-search"></i></button>
+                </form>
+                <!-- Alternative Search Options -->
+                <div class="alternative-search-options">
+                    <div class="dropdown"><a class="btn btn-primary dropdown-toggle" id="altSearchOption" href="#"
+                            role="button" data-bs-toggle="dropdown" aria-expanded="false"><i
+                                class="ti ti-adjustments-horizontal"></i></a>
+                        <!-- Dropdown Menu -->
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="altSearchOption">
+                            <li><a class="dropdown-item" href="#"><i class="ti ti-microphone"> </i>Voice</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#"><i class="ti ti-layout-collage">
+                                    </i>Image</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div> --}}
+        <!-- Hero Wrapper -->
+        <div class="hero-wrapper">
+            <div class="container">
+                <div class="pt-3">
+                    <!-- Hero Slides-->
+                    <div class="hero-slides owl-carousel">
+                        <!-- Single Hero Slide-->
+                        @foreach ($hero as $hr)
+                            <div class="single-hero-slide"
+                                style="background-image: url('https://admin.kebabyasmin.id/img-hero/{{ $hr->foto }}')">
+                                <div class="slide-content h-100 d-flex align-items-center">
+                                    <div class="slide-text">
+                                        <h4 class="text-white mb-0" data-animation="fadeInUp" data-delay="100ms"
+                                            data-duration="1000ms">{{ $hr->title1 }}</h4>
+                                        <p class="text-white" data-animation="fadeInUp" data-delay="400ms"
+                                            data-duration="1000ms">{{ $hr->title2 }}</p><a class="btn btn-primary"
+                                            href="#" data-animation="fadeInUp" data-delay="800ms"
+                                            data-duration="1000ms">Buy Now</a>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="fire-shape" data-animation="fadeInUp" data-delay="2.4s">
-                                <img src="{{ asset('kebab') }}/img/hero/fire-shape.png" alt="shape-img">
+                        @endforeach
+
+                        <!-- Single Hero Slide-->
+                        {{-- <div class="single-hero-slide" style="background-image: url('kebab/img/bg-img/2.jpg')">
+                            <div class="slide-content h-100 d-flex align-items-center">
+                                <div class="slide-text">
+                                    <h4 class="text-white mb-0" data-animation="fadeInUp" data-delay="100ms"
+                                        data-duration="1000ms">Light Candle</h4>
+                                    <p class="text-white" data-animation="fadeInUp" data-delay="400ms"
+                                        data-duration="1000ms">Now only $22</p><a class="btn btn-primary" href="#"
+                                        data-animation="fadeInUp" data-delay="500ms" data-duration="1000ms">Buy Now</a>
+                                </div>
                             </div>
-                            <div class="chilii-shape-2" data-animation="fadeInUp" data-delay="2.7s">
-                                <img src="{{ asset('kebab') }}/img/hero/chilli-shape-2.png" alt="shape-img">
-                            </div>
-                            <div class="chilii-shape-3" data-animation="fadeInUp" data-delay="3s">
-                                <img src="{{ asset('kebab') }}/img/hero/chilli-shape-3.png" alt="shape-img">
-                            </div>
-                            {{-- <div class="offer-shape" data-animation="fadeInUp" data-delay="2.1s">
-                            <img src="{{ asset('kebab') }}/img/hero/offer-shape.png" alt="shape-img">
                         </div> --}}
-                            <h2 class="hero-back-title" data-animation="fadeInRight" data-delay="2.5s">Surganya Ngebab!</h2>
-                            <div class="container">
-                                <div class="row justify-content-between">
-                                    <div class="col-xl-5 col-lg-7">
-                                        <div class="hero-content">
-                                            <p data-animation="fadeInUp">{{ $hr->title1 }}</p>
-                                            <h1 data-animation="fadeInUp" data-delay="0.5s">
-                                                {{ $hr->title2 }}
-                                            </h1>
-                                            {{-- <div class="hero-button">
-                                            <a href="shop-single.html" class="theme-btn" data-animation="fadeInUp"
-                                                data-delay="0.9s">
-                                                <span class="button-content-wrapper d-flex align-items-center">
-                                                    <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                                                    <span class="button-text">order now</span>
-                                                </span>
-                                            </a>
-                                        </div> --}}
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6 col-lg-5 mt-5 mt-lg-0">
-                                        <div class="chiken-image" data-animation="fadeInUp" data-delay="1.4s">
-                                            <img src="https://admin.kebabyasmin.id/img-hero/{{ $hr->foto }}"
-                                                alt="chiken-img">
-                                        </div>
-                                    </div>
+                        <!-- Single Hero Slide-->
+                        {{-- <div class="single-hero-slide" style="background-image: url('kebab/img/bg-img/3.jpg')">
+                            <div class="slide-content h-100 d-flex align-items-center">
+                                <div class="slide-text">
+                                    <h4 class="text-white mb-0" data-animation="fadeInUp" data-delay="100ms"
+                                        data-duration="1000ms">Fancy Chair</h4>
+                                    <p class="text-white" data-animation="fadeInUp" data-delay="400ms"
+                                        data-duration="1000ms">3 years warranty</p><a class="btn btn-primary" href="#"
+                                        data-animation="fadeInUp" data-delay="800ms" data-duration="1000ms">Buy Now</a>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                @endforeach
-
-
-                {{-- <div class="swiper-slide">
-                    <div class="hero-1 bg-cover" style="background-image: url('kebab/img/hero/hero-bg.jpg');">
-                        <div class="chilii-shape" data-animation="fadeInUp" data-delay="2.1s">
-                            <img src="{{ asset('kebab') }}/img/hero/chilli-shape.png" alt="shape-img">
-                        </div>
-                        <div class="fire-shape" data-animation="fadeInUp" data-delay="2.4s">
-                            <img src="{{ asset('kebab') }}/img/hero/fire-shape.png" alt="shape-img">
-                        </div>
-                        <div class="chilii-shape-2" data-animation="fadeInUp" data-delay="2.7s">
-                            <img src="{{ asset('kebab') }}/img/hero/chilli-shape-2.png" alt="shape-img">
-                        </div>
-                        <div class="chilii-shape-3" data-animation="fadeInUp" data-delay="3s">
-                            <img src="{{ asset('kebab') }}/img/hero/chilli-shape-3.png" alt="shape-img">
-                        </div>
-                        <div class="offer-shape" data-animation="fadeInUp" data-delay="2.1s">
-                            <img src="{{ asset('kebab') }}/img/hero/offer-shape.png" alt="shape-img">
-                        </div>
-                        <h2 class="hero-back-title" data-animation="fadeInRight" data-delay="2.5s">fast food</h2>
-                        <div class="container">
-                            <div class="row justify-content-between">
-                                <div class="col-xl-5 col-lg-7">
-                                    <div class="hero-content">
-                                        <p data-animation="fadeInUp">crispy, every bite taste</p>
-                                        <h1 data-animation="fadeInUp" data-delay="0.5s">
-                                            Awesome
-                                            <span>fried</span>
-                                            chiken
-                                        </h1>
-                                        <div class="hero-button">
-                                            <a href="shop-single.html" class="theme-btn" data-animation="fadeInUp"
-                                                data-delay="0.9s">
-                                                <span class="button-content-wrapper d-flex align-items-center">
-                                                    <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                                                    <span class="button-text">order now</span>
-                                                </span>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-6 col-lg-5 mt-5 mt-lg-0">
-                                    <div class="chiken-image" data-animation="fadeInUp" data-delay="1.4s">
-                                        <img src="{{ asset('kebab') }}/img/hero/chiken.png" alt="chiken-img">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
-                <div class="swiper-slide">
-                    <div class="hero-1 bg-cover" style="background-image: url('kebab/img/hero/hero-bg.jpg');">
-                        <div class="chilii-shape" data-animation="fadeInUp" data-delay="2.1s">
-                            <img src="{{ asset('kebab') }}/img/hero/chilli-shape.png" alt="shape-img">
-                        </div>
-                        <div class="fire-shape" data-animation="fadeInUp" data-delay="2.4s">
-                            <img src="{{ asset('kebab') }}/img/hero/fire-shape.png" alt="shape-img">
-                        </div>
-                        <div class="chilii-shape-2" data-animation="fadeInUp" data-delay="2.7s">
-                            <img src="{{ asset('kebab') }}/img/hero/chilli-shape-2.png" alt="shape-img">
-                        </div>
-                        <div class="chilii-shape-3" data-animation="fadeInUp" data-delay="3s">
-                            <img src="{{ asset('kebab') }}/img/hero/chilli-shape-3.png" alt="shape-img">
-                        </div>
-                        <div class="offer-shape" data-animation="fadeInUp" data-delay="2.1s">
-                            <img src="{{ asset('kebab') }}/img/hero/offer-shape.png" alt="shape-img">
-                        </div>
-                        <h2 class="hero-back-title" data-animation="fadeInRight" data-delay="2.5s">fast food</h2>
-                        <div class="container">
-                            <div class="row justify-content-between">
-                                <div class="col-xl-5 col-lg-7">
-                                    <div class="hero-content">
-                                        <p data-animation="fadeInUp">crispy, every bite taste</p>
-                                        <h1 data-animation="fadeInUp" data-delay="0.5s">
-                                            Favorite
-                                            <span>fried</span>
-                                            chiken
-                                        </h1>
-                                        <div class="hero-button">
-                                            <a href="shop-single.html" class="theme-btn" data-animation="fadeInUp"
-                                                data-delay="0.9s">
-                                                <span class="button-content-wrapper d-flex align-items-center">
-                                                    <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                                                    <span class="button-text">order now</span>
-                                                </span>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-6 col-lg-5 mt-5 mt-lg-0">
-                                    <div class="chiken-image" data-animation="fadeInUp" data-delay="1.4s">
-                                        <img src="{{ asset('kebab') }}/img/hero/chiken.png" alt="chiken-img">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="hero-1 bg-cover" style="background-image: url('kebab/img/hero/hero-bg.jpg');">
-                        <div class="chilii-shape" data-animation="fadeInUp" data-delay="2.1s">
-                            <img src="{{ asset('kebab') }}/img/hero/chilli-shape.png" alt="shape-img">
-                        </div>
-                        <div class="fire-shape" data-animation="fadeInUp" data-delay="2.4s">
-                            <img src="{{ asset('kebab') }}/img/hero/fire-shape.png" alt="shape-img">
-                        </div>
-                        <div class="chilii-shape-2" data-animation="fadeInUp" data-delay="2.7s">
-                            <img src="{{ asset('kebab') }}/img/hero/chilli-shape-2.png" alt="shape-img">
-                        </div>
-                        <div class="chilii-shape-3" data-animation="fadeInUp" data-delay="3s">
-                            <img src="{{ asset('kebab') }}/img/hero/chilli-shape-3.png" alt="shape-img">
-                        </div>
-                        <div class="offer-shape" data-animation="fadeInUp" data-delay="2.1s">
-                            <img src="{{ asset('kebab') }}/img/hero/offer-shape.png" alt="shape-img">
-                        </div>
-                        <h2 class="hero-back-title" data-animation="fadeInRight" data-delay="2.5s">fast food</h2>
-                        <div class="container">
-                            <div class="row justify-content-between">
-                                <div class="col-xl-5 col-lg-7">
-                                    <div class="hero-content">
-                                        <p data-animation="fadeInUp">crispy, every bite taste</p>
-                                        <h1 data-animation="fadeInUp" data-delay="0.5s">
-                                            delicious
-                                            <span>fried</span>
-                                            chiken
-                                        </h1>
-                                        <div class="hero-button">
-                                            <a href="shop-single.html" class="theme-btn" data-animation="fadeInUp"
-                                                data-delay="0.9s">
-                                                <span class="button-content-wrapper d-flex align-items-center">
-                                                    <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                                                    <span class="button-text">order now</span>
-                                                </span>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-6 col-lg-5 mt-5 mt-lg-0">
-                                    <div class="chiken-image" data-animation="fadeInUp" data-delay="1.4s">
-                                        <img src="{{ asset('kebab') }}/img/hero/chiken.png" alt="chiken-img">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div> --}}
-            </div>
-            <div class="swiper-dot text-center pt-5">
-                <div class="dot"></div>
             </div>
         </div>
-    </section>
+        <!-- Product Catagories -->
+        <div class="product-catagories-wrapper py-3">
+            <div class="container">
+                <div class="row g-2 rtl-flex-d-row-r">
+                    <!-- Catagory Card -->
+                    @foreach ($kategori as $kt)
+                        <div class="col-3">
+                            <div class="card catagory-card">
+                                <div class="card-body px-2"><a href="catagory.html"><img src="{{ asset('img') }}/kebab.svg"
+                                            alt=""><span>{{ $kt->kategori }}</span></a></div>
+                            </div>
+                        </div>
+                    @endforeach
 
-    <!-- Food Catagory Section Start -->
-    <section class="food-category-section fix section-padding section-bg">
-        <div class="tomato-shape">
-            <img src="{{ asset('kebab') }}/img/shape/tomato-shape.png" alt="shape-img">
+                    {{-- <!-- Catagory Card -->
+                    <div class="col-3">
+                        <div class="card catagory-card">
+                            <div class="card-body px-2"><a href="catagory.html"><img
+                                        src="{{ asset('kebab') }}/img/core-img/grocery.png" alt=""><span>Groceries
+                                        &amp; Pets</span></a></div>
+                        </div>
+                    </div>
+                    <!-- Catagory Card -->
+                    <div class="col-3">
+                        <div class="card catagory-card">
+                            <div class="card-body px-2"><a href="catagory.html"><img
+                                        src="{{ asset('kebab') }}/img/core-img/shampoo.png" alt=""><span>Health
+                                        &amp; Beauty</span></a></div>
+                        </div>
+                    </div>
+                    <!-- Catagory Card -->
+                    <div class="col-3">
+                        <div class="card catagory-card">
+                            <div class="card-body px-2"><a href="catagory.html"><img
+                                        src="{{ asset('kebab') }}/img/core-img/rowboat.png" alt=""><span>Sports
+                                        &amp; Outdoors</span></a></div>
+                        </div>
+                    </div>
+                    <!-- Catagory Card -->
+                    <div class="col-3">
+                        <div class="card catagory-card">
+                            <div class="card-body px-2"><a href="catagory.html"><img
+                                        src="{{ asset('kebab') }}/img/core-img/tv-table.png" alt=""><span>Home
+                                        Appliance</span></a></div>
+                        </div>
+                    </div>
+                    <!-- Catagory Card -->
+                    <div class="col-3">
+                        <div class="card catagory-card">
+                            <div class="card-body px-2"><a href="catagory.html"><img
+                                        src="{{ asset('kebab') }}/img/core-img/beach.png" alt=""><span>Tour
+                                        &amp; Travels</span></a></div>
+                        </div>
+                    </div>
+                    <!-- Catagory Card -->
+                    <div class="col-3">
+                        <div class="card catagory-card">
+                            <div class="card-body px-2"><a href="catagory.html"><img
+                                        src="{{ asset('kebab') }}/img/core-img/baby-products.png"
+                                        alt=""><span>Mother &amp;
+                                        Baby</span></a></div>
+                        </div>
+                    </div>
+                    <!-- Catagory Card -->
+                    <div class="col-3">
+                        <div class="card catagory-card active">
+                            <div class="card-body px-2"><a href="catagory.html"><img
+                                        src="{{ asset('kebab') }}/img/core-img/price-tag.png"
+                                        alt=""><span>Clearance
+                                        Sale</span></a></div>
+                        </div>
+                    </div> --}}
+                </div>
+            </div>
         </div>
-        <div class="burger-shape-2">
-            <img src="{{ asset('kebab') }}/img/shape/burger-shape-2.png" alt="shape-img">
-        </div>
+
+        <!-- Dark Mode -->
         <div class="container">
-            <div class="row">
-                <div class="col-md-7 col-9">
-                    <div class="section-title">
-                        <span class="wow fadeInUp">Surganya Ngebab!</span>
-                        <h2 class="wow fadeInUp" data-wow-delay=".3s">Menu Terbaik Kami</h2>
-                    </div>
+            <div class="dark-mode-wrapper mt-3 bg-img p-4 p-lg-5">
+                <p class="text-white">You can change your display to a dark background using a dark mode.</p>
+                <div class="form-check form-switch mb-0">
+                    <label class="form-check-label text-white h6 mb-0" for="darkSwitch">Switch to Dark Mode</label>
+                    <input class="form-check-input" id="darkSwitch" type="checkbox" role="switch">
                 </div>
-                <div class="col-md-5 ps-0 col-3 text-end wow fadeInUp" data-wow-delay=".5s">
-                    <div class="array-button">
-                        <button class="array-prev"><i class="far fa-long-arrow-left"></i></button>
-                        <button class="array-next"><i class="far fa-long-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Flash Sale Slide -->
+        <div class="flash-sale-wrapper mt-4">
+            <div class="container">
+                <div class="section-heading d-flex align-items-center justify-content-between rtl-flex-d-row-r">
+                    <h6 class="d-flex align-items-center rtl-flex-d-row-r"><i
+                            class="ti ti-bolt-lightning me-1 text-danger lni-flashing-effect"></i>Flash Sale</h6>
+                    <!-- Please use event time this format: YYYY/MM/DD hh:mm:ss -->
+                    <ul class="sales-end-timer ps-0 d-flex align-items-center rtl-flex-d-row-r"
+                        data-countdown="{{ date('Y/m/d 23:17:22') }}">
+                        <li><span class="days">00</span>hari</li>
+                        <li><span class="hours">04</span>jam</li>
+                        <li><span class="minutes">34</span>menit</li>
+                        <li><span class="seconds">56</span>detik</li>
+                    </ul>
+                </div>
+                <!-- Flash Sale Slide-->
+                <div class="flash-sale-slide owl-carousel">
+                    <!-- Flash Sale Card -->
+                    <div class="card flash-sale-card">
+                        <div class="card-body"><a href="single-product.html"><img
+                                    src="{{ asset('kebab') }}/img/product/1.png" alt=""><span
+                                    class="product-title">Black Table Lamp</span>
+                                <p class="sale-price">$7.99<span class="real-price">$15</span></p><span
+                                    class="progress-title">33% Sold</span>
+                                <!-- Progress Bar-->
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 33%" aria-valuenow="33"
+                                        aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </a></div>
+                    </div>
+                    <!-- Flash Sale Card -->
+                    <div class="card flash-sale-card">
+                        <div class="card-body"><a href="single-product.html"><img
+                                    src="{{ asset('kebab') }}/img/product/2.png" alt=""><span
+                                    class="product-title">Modern Sofa</span>
+                                <p class="sale-price">$14<span class="real-price">$21</span></p><span
+                                    class="progress-title">57% Sold</span>
+                                <!-- Progress Bar-->
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 57%" aria-valuenow="57"
+                                        aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </a></div>
+                    </div>
+                    <!-- Flash Sale Card -->
+                    <div class="card flash-sale-card">
+                        <div class="card-body"><a href="single-product.html"><img
+                                    src="{{ asset('kebab') }}/img/product/3.png" alt=""><span
+                                    class="product-title">Classic Garden Chair</span>
+                                <p class="sale-price">$36<span class="real-price">$49</span></p><span
+                                    class="progress-title">99% Sold</span>
+                                <!-- Progress Bar-->
+                                <div class="progress">
+                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 100%"
+                                        aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </a></div>
+                    </div>
+                    <!-- Flash Sale Card -->
+                    <div class="card flash-sale-card">
+                        <div class="card-body"><a href="single-product.html"><img
+                                    src="{{ asset('kebab') }}/img/product/1.png" alt=""><span
+                                    class="product-title">Black Table Lamp</span>
+                                <p class="sale-price">$7.99<span class="real-price">$15</span></p><span
+                                    class="progress-title">33% Sold</span>
+                                <!-- Progress Bar-->
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 33%" aria-valuenow="33"
+                                        aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </a></div>
+                    </div>
+                    <!-- Flash Sale Card -->
+                    <div class="card flash-sale-card">
+                        <div class="card-body"><a href="single-product.html"><img
+                                    src="{{ asset('kebab') }}/img/product/2.png" alt=""><span
+                                    class="product-title">Modern Sofa</span>
+                                <p class="sale-price">$14<span class="real-price">$21</span></p><span
+                                    class="progress-title">57% Sold</span>
+                                <!-- Progress Bar-->
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 57%" aria-valuenow="57"
+                                        aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </a></div>
+                    </div>
+                    <!-- Flash Sale Card -->
+                    <div class="card flash-sale-card">
+                        <div class="card-body"><a href="single-product.html"><img
+                                    src="{{ asset('kebab') }}/img/product/3.png" alt=""><span
+                                    class="product-title">Classic Garden Chair</span>
+                                <p class="sale-price">$36<span class="real-price">$49</span></p><span
+                                    class="progress-title">99% Sold</span>
+                                <!-- Progress Bar-->
+                                <div class="progress">
+                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 100%"
+                                        aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </a></div>
                     </div>
                 </div>
             </div>
-            <div class="swiper food-catagory-slider">
-                <div class="swiper-wrapper">
+        </div>
+
+        <!-- Top Products -->
+        <div class="top-products-area py-3">
+            <div class="container">
+                <div class="section-heading d-flex align-items-center justify-content-between dir-rtl">
+                    <h6>Produk Terlaris</h6><a class="btn btn-sm btn-light" href="shop-grid.html">Lihat semua<i
+                            class="ms-1 ti ti-arrow-right"></i></a>
+                </div>
+                <div class="row g-2">
                     @foreach ($terlaris as $tr)
-                        <div class="swiper-slide">
-                            <div class="catagory-product-card bg-cover"
-                                style="background-image: url('kebab/img/shape/catagory-card-shape.jpg');">
-                                <h5>{{ $tr->nm_produk }}</h5>
-                                <div class="catagory-product-image text-center">
-                                    <a href="{{ route('menu') }}">
-                                        <img src="https://admin.kebabyasmin.id/{{ $tr->foto }}" alt="product-img"
-                                            style="max-height: 277px;" class="lazy" loading="lazy">
-                                        <div class="decor-leaf">
-                                            <img src="{{ asset('kebab') }}/img/shape/decor-leaf.svg" alt="shape-img">
-                                        </div>
-                                        <div class="decor-leaf-2">
-                                            <img src="{{ asset('kebab') }}/img/shape/decor-leaf-2.svg" alt="shape-img">
-                                        </div>
-                                        <div class="burger-shape">
-                                            <img src="{{ asset('kebab') }}/img/shape/burger-shape.png" alt="shape-img">
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="catagory-product-content text-center">
-                                    <div class="catagory-product-icon">
-                                        <img src="{{ asset('img') }}/yasmin-kebab.svg" alt="shape-text" class="lazy"
-                                            loading="lazy">
-                                    </div>
-                                    <h3>
-                                        <a href="">
-                                            {{ $tr->nm_produk }}
-                                        </a>
-                                    </h3>
-                                    <p>Rp.{{ number_format($tr->harga, 0) }}</p>
+                        <div class="col-6 col-md-4">
+                            <div class="card product-card">
+                                <div class="card-body">
+                                    <!-- Badge--><span class="badge rounded-pill badge-warning">Sale</span>
+                                    <!-- Wishlist Button--><a class="wishlist-btn" href="#"><i
+                                            class="ti ti-heart"></i></a>
+                                    <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                            class="mb-2" src="https://admin.kebabyasmin.id/{{ $tr->foto }}"
+                                            alt=""></a>
+                                    <!-- Product Title --><a class="product-title" href="single-product.html"
+                                        style="font-size: 12px;">{{ $tr->nm_produk }}</a>
+                                    <!-- Product Price -->
+                                    <p class="sale-price" style="font-size: 12px;">Rp.{{ number_format($tr->harga, 0) }}
+                                    </p>
+                                    <!-- Rating -->
+                                    <div class="product-rating"><i class="ti ti-star-filled"></i><i
+                                            class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i
+                                            class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+                                    <!-- Add to Cart --><a class="btn btn-primary btn-sm" href="#"><i
+                                            class="ti ti-plus"></i></a>
                                 </div>
                             </div>
                         </div>
                     @endforeach
-                    {{-- <div class="swiper-slide">
-                        <div class="catagory-product-card bg-cover"
-                            style="background-image: url('kebab/img/shape/catagory-card-shape.jpg');">
-                            <h5>5 products</h5>
-                            <div class="catagory-product-image text-center">
-                                <a href="shop.html">
-                                    <img src="{{ asset('kebab') }}/img/food/pasta.png" alt="product-img">
-                                    <div class="decor-leaf">
-                                        <img src="{{ asset('kebab') }}/img/shape/decor-leaf.svg" alt="shape-img">
-                                    </div>
-                                    <div class="decor-leaf-2">
-                                        <img src="{{ asset('kebab') }}/img/shape/decor-leaf-2.svg" alt="shape-img">
-                                    </div>
-                                    <div class="burger-shape">
-                                        <img src="{{ asset('kebab') }}/img/shape/burger-shape.png" alt="shape-img">
-                                    </div>
+                    {{-- <!-- Product Card -->
+                    <div class="col-6 col-md-4">
+                        <div class="card product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge rounded-pill badge-warning">Sale</span>
+                                <!-- Wishlist Button--><a class="wishlist-btn" href="#"><i class="ti ti-heart">
+                                    </i></a>
+                                <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                        class="mb-2" src="{{ asset('kebab') }}/img/product/11.png" alt="">
+                                    <!-- Offer Countdown Timer: Please use event time this format: YYYY/MM/DD hh:mm:ss -->
+                                    <ul class="offer-countdown-timer d-flex align-items-center shadow-sm"
+                                        data-countdown="2025/12/31 23:59:59">
+                                        <li><span class="days">0</span>d</li>
+                                        <li><span class="hours">0</span>h</li>
+                                        <li><span class="minutes">0</span>m</li>
+                                        <li><span class="seconds">0</span>s</li>
+                                    </ul>
                                 </a>
-                            </div>
-                            <div class="catagory-product-content text-center">
-                                <div class="catagory-product-icon">
-                                    <img src="{{ asset('kebab') }}/img/shape/food-shape.svg" alt="shape-text">
-                                </div>
-                                <h3>
-                                    <a href="shop-single.html">
-                                        pro pizza
-                                    </a>
-                                </h3>
-                                <p>5 products</p>
+                                <!-- Product Title --><a class="product-title" href="single-product.html">Beach
+                                    Cap</a>
+                                <!-- Product Price -->
+                                <p class="sale-price">$13<span>$42</span></p>
+                                <!-- Rating -->
+                                <div class="product-rating"><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+                                <!-- Add to Cart --><a class="btn btn-primary btn-sm" href="#"><i
+                                        class="ti ti-plus"></i></a>
                             </div>
                         </div>
                     </div>
-                    <div class="swiper-slide">
-                        <div class="catagory-product-card bg-cover"
-                            style="background-image: url('kebab/img/shape/catagory-card-shape.jpg');">
-                            <h5>5 products</h5>
-                            <div class="catagory-product-image text-center">
-                                <a href="shop.html">
-                                    <img src="{{ asset('kebab') }}/img/food/burger.png" alt="product-img">
-                                    <div class="decor-leaf">
-                                        <img src="{{ asset('kebab') }}/img/shape/decor-leaf.svg" alt="shape-img">
-                                    </div>
-                                    <div class="decor-leaf-2">
-                                        <img src="{{ asset('kebab') }}/img/shape/decor-leaf-2.svg" alt="shape-img">
-                                    </div>
-                                    <div class="burger-shape">
-                                        <img src="{{ asset('kebab') }}/img/shape/burger-shape.png" alt="shape-img">
-                                    </div>
-                                </a>
-                            </div>
-                            <div class="catagory-product-content text-center">
-                                <div class="catagory-product-icon">
-                                    <img src="{{ asset('kebab') }}/img/shape/food-shape.svg" alt="shape-text">
-                                </div>
-                                <h3>
-                                    <a href="shop-single.html">
-                                        pro pizza
-                                    </a>
-                                </h3>
-                                <p>5 products</p>
+                    <!-- Product Card -->
+                    <div class="col-6 col-md-4">
+                        <div class="card product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge rounded-pill badge-success">New</span>
+                                <!-- Wishlist Button--><a class="wishlist-btn" href="#"><i class="ti ti-heart">
+                                    </i></a>
+                                <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                        class="mb-2" src="{{ asset('kebab') }}/img/product/5.png" alt=""></a>
+                                <!-- Product Title --><a class="product-title" href="single-product.html">Wooden
+                                    Sofa</a>
+                                <!-- Product Price -->
+                                <p class="sale-price">$74<span>$99</span></p>
+                                <!-- Rating -->
+                                <div class="product-rating"><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+                                <!-- Add to Cart --><a class="btn btn-primary btn-sm" href="#"><i
+                                        class="ti ti-plus"></i></a>
                             </div>
                         </div>
                     </div>
-                    <div class="swiper-slide">
-                        <div class="catagory-product-card bg-cover"
-                            style="background-image: url('kebab/img/shape/catagory-card-shape.jpg');">
-                            <h5>5 products</h5>
-                            <div class="catagory-product-image text-center">
-                                <a href="shop.html">
-                                    <img src="{{ asset('kebab') }}/img/food/french-fry.png" alt="product-img">
-                                    <div class="decor-leaf">
-                                        <img src="{{ asset('kebab') }}/img/shape/decor-leaf.svg" alt="shape-img">
-                                    </div>
-                                    <div class="decor-leaf-2">
-                                        <img src="{{ asset('kebab') }}/img/shape/decor-leaf-2.svg" alt="shape-img">
-                                    </div>
-                                    <div class="burger-shape">
-                                        <img src="{{ asset('kebab') }}/img/shape/burger-shape.png" alt="shape-img">
-                                    </div>
-                                </a>
+                    <!-- Product Card -->
+                    <div class="col-6 col-md-4">
+                        <div class="card product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge rounded-pill badge-success">Sale</span>
+                                <!-- Wishlist Button--><a class="wishlist-btn" href="#"><i class="ti ti-heart">
+                                    </i></a>
+                                <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                        class="mb-2" src="{{ asset('kebab') }}/img/product/6.png" alt=""></a>
+                                <!-- Product Title --><a class="product-title" href="single-product.html">Roof
+                                    Lamp</a>
+                                <!-- Product Price -->
+                                <p class="sale-price">$99<span>$113</span></p>
+                                <!-- Rating -->
+                                <div class="product-rating"><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+                                <!-- Add to Cart --><a class="btn btn-primary btn-sm" href="#"><i
+                                        class="ti ti-plus"></i></a>
                             </div>
-                            <div class="catagory-product-content text-center">
-                                <div class="catagory-product-icon">
-                                    <img src="{{ asset('kebab') }}/img/shape/food-shape.svg" alt="shape-text">
-                                </div>
-                                <h3>
-                                    <a href="shop-single.html">
-                                        pro pizza
-                                    </a>
-                                </h3>
-                                <p>5 products</p>
+                        </div>
+                    </div>
+                    <!-- Product Card -->
+                    <div class="col-6 col-md-4">
+                        <div class="card product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge rounded-pill badge-danger">-18%</span>
+                                <!-- Wishlist Button--><a class="wishlist-btn" href="#"><i class="ti ti-heart">
+                                    </i></a>
+                                <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                        class="mb-2" src="{{ asset('kebab') }}/img/product/9.png" alt="">
+                                    <!-- Offer Countdown Timer: Please use event time this format: YYYY/MM/DD hh:mm:ss -->
+                                    <ul class="offer-countdown-timer d-flex align-items-center shadow-sm"
+                                        data-countdown="2025/12/23 00:21:29">
+                                        <li><span class="days">0</span>d</li>
+                                        <li><span class="hours">0</span>h</li>
+                                        <li><span class="minutes">0</span>m</li>
+                                        <li><span class="seconds">0</span>s</li>
+                                    </ul>
+                                </a>
+                                <!-- Product Title --><a class="product-title" href="single-product.html">Sneaker
+                                    Shoes</a>
+                                <!-- Product Price -->
+                                <p class="sale-price">$87<span>$92</span></p>
+                                <!-- Rating -->
+                                <div class="product-rating"><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+                                <!-- Add to Cart --><a class="btn btn-primary btn-sm" href="#"><i
+                                        class="ti ti-plus"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card -->
+                    <div class="col-6 col-md-4">
+                        <div class="card product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge rounded-pill badge-danger">-11%</span>
+                                <!-- Wishlist Button--><a class="wishlist-btn" href="#"><i
+                                        class="ti ti-heart"></i></a>
+                                <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                        class="mb-2" src="{{ asset('kebab') }}/img/product/8.png" alt=""></a>
+                                <!-- Product Title --><a class="product-title" href="single-product.html">Wooden
+                                    Chair</a>
+                                <!-- Product Price -->
+                                <p class="sale-price">$21<span>$25</span></p>
+                                <!-- Rating -->
+                                <div class="product-rating"><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+                                <!-- Add to Cart --><a class="btn btn-primary btn-sm" href="#"><i
+                                        class="ti ti-plus"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card -->
+                    <div class="col-6 col-md-4">
+                        <div class="card product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge rounded-pill badge-warning">On Sale</span>
+                                <!-- Wishlist Button--><a class="wishlist-btn" href="#"><i
+                                        class="ti ti-heart"></i></a>
+                                <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                        class="mb-2" src="{{ asset('kebab') }}/img/product/4.png" alt=""></a>
+                                <!-- Product Title --><a class="product-title" href="single-product.html">Polo
+                                    Shirts</a>
+                                <!-- Product Price -->
+                                <p class="sale-price">$38<span>$41</span></p>
+                                <!-- Rating -->
+                                <div class="product-rating"><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i
+                                        class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+                                <!-- Add to Cart --><a class="btn btn-primary btn-sm" href="#"><i
+                                        class="ti ti-plus"></i></a>
                             </div>
                         </div>
                     </div> --}}
                 </div>
             </div>
         </div>
-    </section>
-
-    {{-- promo --}}
-    <section class="food-banner-section fix section-padding section-bg pt-0">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-12">
-                    <div class="section-title">
-                        <h2 class="wow fadeInUp" data-wow-delay=".3s">Promo dari kami</h2>
-                    </div>
+        <!-- CTA Area -->
+        @foreach ($promo as $pr)
+            <div class="container mt-2">
+                <div class="cta-text dir-rtl p-4 p-lg-5"
+                    style="background-image: url('https://admin.kebabyasmin.id/img-promo/{{ $pr->foto }}');">
+                    {{-- <img src="https://admin.kebabyasmin.id/img-promo/{{ $pr->foto }}" alt=""> --}}
+                    {{-- <div class="row">
+                        <div class="col-9">
+                            <h5 class="text-white">20% discount on women's care items.</h5>
+                            <a class="btn btn-primary" href="#">Grab this offer</a>
+                        </div>
+                    </div> --}}
+                    {{-- <img src="https://admin.kebabyasmin.id/img-promo/{{ $pr->foto }}" alt=""> --}}
                 </div>
-
-                @foreach ($promo as $pr)
-                    <div class="col-md-6 col-12 mt-3 wow fadeInUp" data-wow-delay=".3s">
-                        <div class="burger-banner-items bg-cover"
-                            style="background-image: url('https://admin.kebabyasmin.id/img-promo/{{ $pr->foto }}');">
-                            <div class="burger-content text-center">
-                                {{-- <h3>today</h3>
-                            <h2>special</h2> --}}
-                                {{-- <h2><a href="shop.html" class="text-white">beef <span>burger</span></a></h2> --}}
-                                <a href="" class="theme-btn mt-4">
-                                    <span class="button-content-wrapper d-flex align-items-center">
-                                        <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                                        <span class="button-text">Order Sekarang</span>
-                                    </span>
-                                </a>
-                            </div>
-                            {{-- <div class="burger-image">
-                            <img src="{{ asset('kebab') }}/img/food/big-burger.png" alt="food-img">
-                        </div>
-                        <div class="text-shape">
-                            <img src="{{ asset('kebab') }}/img/shape/pizza-text-2.png" alt="shape-img">
-                        </div>
-                        <div class="burger-text">
-                            <img src="{{ asset('kebab') }}/img/shape/burger-text.png" alt="shape-img">
-                        </div> --}}
-                        </div>
-                    </div>
-                @endforeach
-
-                {{-- <div class="col-xl-5 col-lg-9 mt-5 mt-xl-0 wow fadeInUp" data-wow-delay=".5s">
-                    <div class="single-offer-items style-2 bg-cover"
-                        style="background-image: url('kebab/img/banner/pepsi-bg.png');">
-                        <div class="offer-content">
-                            <h5>crispy, every bite taste</h5>
-                            <h3>
-                                FASH FOOD <br>
-                                MEAL
-                            </h3>
-                            <p>
-                                The mouth-watering aroma of <br>
-                                sizzling burgers
-                            </p>
-                            <a href="shop-single.html" class="theme-btn mt-4">
-                                <span class="button-content-wrapper d-flex align-items-center">
-                                    <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                                    <span class="button-text">order now</span>
-                                </span>
-                            </a>
-                        </div>
-                        <div class="offer-img">
-                            <img src="{{ asset('kebab') }}/img/offer/50percent-off-3.png" alt="shape-img">
-                        </div>
-                        <div class="roller-box">
-                            <img src="{{ asset('kebab') }}/img/food/roller-box.png" alt="food-img">
-                        </div>
-                    </div>
-                </div> --}}
             </div>
-        </div>
-    </section>
-    {{-- end promo --}}
+        @endforeach
 
-    <!-- Food Banner Section Start -->
-    {{-- <section class="food-banner-section section-padding fix section-bg pt-0">
-        <div class="chili-shape">
-            <img src="{{ asset('kebab') }}/img/shape/chili-shape.png" alt="shape-img">
-        </div>
-        <div class="fry-shape">
-            <img src="{{ asset('kebab') }}/img/shape/fry-shape.png" alt="shape-img">
-        </div>
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="section-title">
-                        <h2 class="wow fadeInUp" data-wow-delay=".3s">Promo dari kami</h2>
+        <!-- Discount Coupon Card-->
+        {{-- <div class="container mt-2">
+            <div class="discount-coupon-card p-4 p-lg-5 dir-rtl">
+                <div class="d-flex align-items-center">
+                    <div class="discountIcon"><img class="w-100" src="{{ asset('kebab') }}/img/core-img/discount.png"
+                            alt="">
                     </div>
-                </div>
-                <div class="col-xl-5 wow fadeInUp" data-wow-delay=".3s">
-                    <div class="single-offer-items bg-cover"
-                        style="background-image: url('kebab/img/banner/offer-bg.png');">
-                        <div class="offer-content">
-                            <h5>crispy, every bite taste</h5>
-                            <h3>
-                                SUPER <br>
-                                DELICIOUS
-                            </h3>
-                        </div>
-                        <div class="offer-image">
-                            <img src="{{ asset('kebab') }}/img/offer/50percent-off.png" alt="offer-img">
-                        </div>
-                        <div class="burger-text">
-                            <img src="{{ asset('kebab') }}/img/shape/burger-text.png" alt="shape-img">
-                        </div>
-                        <div class="main-food">
-                            <img src="{{ asset('kebab') }}/img/food/main-food.png" alt="food-img">
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-12 mt-5 mt-xl-0 wow fadeInUp" data-wow-delay=".5s">
-                    <div class="pizza-banner-items bg-cover"
-                        style="background-image: url('kebab/img/banner/pizza-bg.png');">
-                        <div class="pizza-text">
-                            <img src="{{ asset('kebab') }}/img/shape/pizza-text.png" alt="shape-img">
-                        </div>
-                        <div class="pizza-text-2">
-                            <img src="{{ asset('kebab') }}/img/shape/pizza-text-2.png" alt="shape-img">
-                        </div>
-                        <div class="pizza-image">
-                            <img src="{{ asset('kebab') }}/img/food/pizza-2.png" alt="pizza-img">
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-12 mt-5 mt-xl-0 wow fadeInUp" data-wow-delay=".5s">
-                    <div class="pizza-banner-items bg-cover"
-                        style="background-image: url('kebab/img/banner/pizza-bg.png');">
-                        <div class="pizza-text">
-                            <img src="{{ asset('kebab') }}/img/shape/pizza-text.png" alt="shape-img">
-                        </div>
-                        <div class="pizza-text-2">
-                            <img src="{{ asset('kebab') }}/img/shape/pizza-text-2.png" alt="shape-img">
-                        </div>
-                        <div class="pizza-image">
-                            <img src="{{ asset('kebab') }}/img/food/pizza-2.png" alt="pizza-img">
-                        </div>
+                    <div class="text-content">
+                        <h5 class="text-white mb-2">Get 20% discount!</h5>
+                        <p class="text-white mb-0">To get discount, enter the<span class="px-1 fw-bold">GET20</span>code
+                            on the checkout page.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section> --}}
+        </div> --}}
 
-    <!-- Brand Section Start -->
-    {{-- <section class="brand-shape section-padding fix section-bg pt-0">
-        <div class="container">
-            <div class="brand-wrapper">
-                <div class="brand-title">
-                    <h4>
-                        Global <span>5K+</span> Happy Sponsors With us
-                    </h4>
+        <!-- Weekly Best Sellers-->
+        <div class="weekly-best-seller-area py-3">
+            <div class="container">
+                <div class="section-heading d-flex align-items-center justify-content-between dir-rtl">
+                    <h6>Best Deals Combos</h6><a class="btn btn-sm btn-light" href="shop-list.html">
+                        Lihat semua<i class="ms-1 ti ti-arrow-right"></i></a>
                 </div>
-                <div class="swiper brand-slider">
-                    <div class="swiper-wrapper">
-                        <div class="swiper-slide">
-                            <div class="brand-image">
-                                <img src="{{ asset('kebab') }}/img/brand/01.svg" alt="brand-img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="brand-image">
-                                <img src="{{ asset('kebab') }}/img/brand/02.svg" alt="brand-img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="brand-image">
-                                <img src="{{ asset('kebab') }}/img/brand/03.svg" alt="brand-img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="brand-image">
-                                <img src="{{ asset('kebab') }}/img/brand/04.svg" alt="brand-img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="brand-image">
-                                <img src="{{ asset('kebab') }}/img/brand/05.svg" alt="brand-img">
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="brand-image">
-                                <img src="{{ asset('kebab') }}/img/brand/06.svg" alt="brand-img">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> --}}
-
-    <!-- Grilled Banner Section Start -->
-    {{-- <section class="grilled-banner fix section-padding bg-cover"
-        style="background-image: url('kebab/img/banner/main-bg.jpg');">
-        <div class="patato-shape">
-            <img src="{{ asset('kebab') }}/img/shape/patato-shape.png" alt="shape-img">
-        </div>
-        <div class="offer-shape float-bob-y">
-            <img src="{{ asset('kebab') }}/img/offer/50percent-off-2.png" alt="shape-img">
-        </div>
-        <div class="text-shape">
-            <img src="{{ asset('kebab') }}/img/shape/pizza-text-2.png" alt="shape-img">
-        </div>
-        <div class="spicy-shape">
-            <img src="{{ asset('kebab') }}/img/shape/spicy.png" alt="shape-img">
-        </div>
-        <div class="tomato-shape">
-            <img src="{{ asset('kebab') }}/img/shape/tomato-shape-2.png" alt="shape-img">
-        </div>
-        <div class="container">
-            <div class="grilled-wrapper">
-                <div class="row align-items-center">
-                    <div class="col-xl-6 col-lg-6">
-                        <div class="grilled-content">
-                            <h4 class="wow fadeInUp">
-                                save 20%
-                            </h4>
-                            <h2 class="wow fadeInUp" data-wow-delay=".3s">
-                                tODAY'S <span>ASTACKIN</span> DAY
-                            </h2>
-                            <h3 class="wow fadeInUp" data-wow-delay=".5s">
-                                <a href="shop.html">
-                                    grilled <span class="text-1">chiken</span>
-                                </a>
-                                <span class="text-2">$59,00</span>
-                            </h3>
-                            <div class="grilled-button wow fadeInUp" data-wow-delay=".7s">
-                                <a href="shop-single.html" class="theme-btn">
-                                    <span class="button-content-wrapper d-flex align-items-center">
-                                        <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                                        <span class="button-text">order now</span>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-6 col-lg-6 mt-5 mt-lg-0 wow fadeInUp" data-wow-delay=".4s">
-                        <div class="grilled-image">
-                            <img src="{{ asset('kebab') }}/img/food/grilled.png" alt="grilled-img">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> --}}
-
-    <!-- Food Catagory Section Start -->
-    <section class="food-category-section fix section-padding section-bg">
-        <div class="container">
-            <div class="section-title text-center">
-                <span class="wow fadeInUp">Surganya Ngebab!</span>
-                <h2 class="wow fadeInUp" data-wow-delay=".3s">Menu Kami</h2>
-            </div>
-            <div class="row">
-                @foreach ($menu as $mn)
-                    <div class="col-md-4 col-12 wow fadeInUp" data-wow-delay=".3s">
-                        <div class="catagory-product-card-2 text-center">
-                            {{-- <div class="icon">
-                                <a href=""><i class="far fa-heart"></i></a>
-                            </div> --}}
-                            <div class="catagory-product-image">
-                                <img src="https://admin.kebabyasmin.id/{{ $mn->foto }}" height="200px;"
-                                    alt="product-img" class="lazy" loading="lazy">
-                            </div>
-                            <div class="catagory-product-content">
-                                <div class="catagory-button">
-                                    <a href="" class="theme-btn-2"><i class="far fa-shopping-basket"></i>Order</a>
+                <div class="row g-2">
+                    <!-- Weekly Product Card -->
+                    @foreach ($kombo as $km)
+                        <div class="col-12">
+                            <div class="card horizontal-product-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="product-thumbnail-side">
+                                        <!-- Thumbnail --><a class="product-thumbnail d-block"
+                                            href="single-product.html"><img
+                                                src="https://admin.kebabyasmin.id/{{ $km->foto }}"
+                                                alt=""></a>
+                                        <!-- Wishlist  --><a class="wishlist-btn" href="#"><i
+                                                class="ti ti-heart"></i></a>
+                                    </div>
+                                    <div class="product-description">
+                                        <!-- Product Title --><a class="product-title d-block"
+                                            href="single-product.html">{{ $km->nm_produk }}</a>
+                                        <!-- Price -->
+                                        <p class="sale-price"><i class="ti ti-currency-dollar"></i>Rp.
+                                            {{ number_format($km->harga, 0) }}</p>
+                                        <!-- Rating -->
+                                        <div class="product-rating"><i class="ti ti-star-filled"></i>5.0
+                                            {{-- <span class="ms-1">(39 review)</span> --}}
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="info-price d-flex align-items-center justify-content-center">
-                                    {{-- <p>-5%</p> --}}
-                                    <h6>Rp. {{ number_format($mn->harga, 0) }}</h6>
-                                    {{-- <span>$28.52</span> --}}
+                            </div>
+                        </div>
+                    @endforeach
+
+                    {{-- <!-- Weekly Product Card -->
+                    <div class="col-12">
+                        <div class="card horizontal-product-card">
+                            <div class="d-flex align-items-center">
+                                <div class="product-thumbnail-side">
+                                    <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                            src="{{ asset('kebab') }}/img/product/7.png" alt=""></a>
+                                    <!-- Wishlist  --><a class="wishlist-btn" href="#"><i
+                                            class="ti ti-heart"></i></a>
                                 </div>
-                                <h4>
-                                    <a href="{{ route('menu') }}">{{ $mn->nm_produk }}</a>
-                                </h4>
-                                <div class="star">
-                                    <span class="fas fa-star"></span>
-                                    <span class="fas fa-star"></span>
-                                    <span class="fas fa-star"></span>
-                                    <span class="fas fa-star"></span>
-                                    <span class="fas fa-star"></span>
+                                <div class="product-description">
+                                    <!-- Product Title --><a class="product-title d-block"
+                                        href="single-product.html">Modern Office Chair</a>
+                                    <!-- Price -->
+                                    <p class="sale-price"><i class="ti ti-currency-dollar"></i>$99<span>$159</span>
+                                    </p>
+                                    <!-- Rating -->
+                                    <div class="product-rating"><i class="ti ti-star-filled"></i>4.82 <span
+                                            class="ms-1">(125 review)</span></div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                @endforeach
-                {{-- <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
-                    <div class="catagory-product-card-2 active text-center">
-                        <div class="icon">
-                            <a href="shop-cart.html"><i class="far fa-heart"></i></a>
-                        </div>
-                        <div class="catagory-product-image">
-                            <img src="{{ asset('kebab') }}/img/food/burger-2.png" alt="product-img">
-                        </div>
-                        <div class="catagory-product-content">
-                            <div class="catagory-button">
-                                <a href="shop-cart.html" class="theme-btn-2"><i class="far fa-shopping-basket"></i>Add To
-                                    Cart</a>
-                            </div>
-                            <div class="info-price d-flex align-items-center justify-content-center">
-                                <p>-5%</p>
-                                <h6>$30.52</h6>
-                                <span>$28.52</span>
-                            </div>
-                            <h4>
-                                <a href="shop-single.html">Whopper Burger King</a>
-                            </h4>
-                            <div class="star">
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star text-white"></span>
+                    <!-- Weekly Product Card -->
+                    <div class="col-12">
+                        <div class="card horizontal-product-card">
+                            <div class="d-flex align-items-center">
+                                <div class="product-thumbnail-side">
+                                    <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                            src="{{ asset('kebab') }}/img/product/12.png" alt=""></a>
+                                    <!-- Wishlist  --><a class="wishlist-btn" href="#"><i
+                                            class="ti ti-heart"></i></a>
+                                </div>
+                                <div class="product-description">
+                                    <!-- Product Title --><a class="product-title d-block"
+                                        href="single-product.html">Beach Sunglasses</a>
+                                    <!-- Price -->
+                                    <p class="sale-price"><i class="ti ti-currency-dollar"></i>$24<span>$32</span></p>
+                                    <!-- Rating -->
+                                    <div class="product-rating"><i class="ti ti-star-filled"></i>4.79 <span
+                                            class="ms-1">(63 review)</span></div>
+                                </div>
                             </div>
                         </div>
                     </div>
+                    <!-- Weekly Product Card -->
+                    <div class="col-12">
+                        <div class="card horizontal-product-card">
+                            <div class="d-flex align-items-center">
+                                <div class="product-thumbnail-side">
+                                    <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                            src="{{ asset('kebab') }}/img/product/17.png" alt=""></a>
+                                    <!-- Wishlist  --><a class="wishlist-btn" href="#"><i
+                                            class="ti ti-heart"></i></a>
+                                </div>
+                                <div class="product-description">
+                                    <!-- Product Title --><a class="product-title d-block" href="single-product.html">Meow
+                                        Mix Cat Food</a>
+                                    <!-- Price -->
+                                    <p class="sale-price"><i class="ti ti-currency-dollar"></i>$11.49<span>$13</span>
+                                    </p>
+                                    <!-- Rating -->
+                                    <div class="product-rating"><i class="ti ti-star-filled"></i>4.78 <span
+                                            class="ms-1">(7 review)</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> --}}
                 </div>
-                <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".7s">
-                    <div class="catagory-product-card-2 text-center">
-                        <div class="icon">
-                            <a href="shop-cart.html"><i class="far fa-heart"></i></a>
-                        </div>
-                        <div class="catagory-product-image">
-                            <img src="{{ asset('kebab') }}/img/food/pasta-2.png" alt="product-img">
-                        </div>
-                        <div class="catagory-product-content">
-                            <div class="catagory-button">
-                                <a href="shop-cart.html" class="theme-btn-2"><i class="far fa-shopping-basket"></i>Add To
-                                    Cart</a>
-                            </div>
-                            <div class="info-price d-flex align-items-center justify-content-center">
-                                <p>-5%</p>
-                                <h6>$30.52</h6>
-                                <span>$28.52</span>
-                            </div>
-                            <h4>
-                                <a href="shop-single.html">Chiness pasta</a>
-                            </h4>
-                            <div class="star">
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star text-white"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".8s">
-                    <div class="catagory-product-card-2 text-center">
-                        <div class="icon">
-                            <a href="shop-cart.html"><i class="far fa-heart"></i></a>
-                        </div>
-                        <div class="catagory-product-image">
-                            <img src="{{ asset('kebab') }}/img/food/pizza-3.png" alt="product-img">
-                        </div>
-                        <div class="catagory-product-content">
-                            <div class="catagory-button">
-                                <a href="shop-cart.html" class="theme-btn-2"><i class="far fa-shopping-basket"></i>Add To
-                                    Cart</a>
-                            </div>
-                            <div class="info-price d-flex align-items-center justify-content-center">
-                                <p>-5%</p>
-                                <h6>$30.52</h6>
-                                <span>$28.52</span>
-                            </div>
-                            <h4>
-                                <a href="shop-single.html">delicious burger</a>
-                            </h4>
-                            <div class="star">
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star text-white"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s">
-                    <div class="catagory-product-card-2 text-center">
-                        <div class="icon">
-                            <a href="shop-cart.html"><i class="far fa-heart"></i></a>
-                        </div>
-                        <div class="catagory-product-image">
-                            <img src="{{ asset('kebab') }}/img/food/main-food-2.png" alt="product-img">
-                        </div>
-                        <div class="catagory-product-content">
-                            <div class="catagory-button">
-                                <a href="shop-cart.html" class="theme-btn-2"><i class="far fa-shopping-basket"></i>Add To
-                                    Cart</a>
-                            </div>
-                            <div class="info-price d-flex align-items-center justify-content-center">
-                                <p>-5%</p>
-                                <h6>$30.52</h6>
-                                <span>$28.52</span>
-                            </div>
-                            <h4>
-                                <a href="shop-single.html">fast food combo</a>
-                            </h4>
-                            <div class="star">
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star text-white"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
-                    <div class="catagory-product-card-2 text-center">
-                        <div class="icon">
-                            <a href="shop-cart.html"><i class="far fa-heart"></i></a>
-                        </div>
-                        <div class="catagory-product-image">
-                            <img src="{{ asset('kebab') }}/img/food/ruti.png" alt="product-img">
-                        </div>
-                        <div class="catagory-product-content">
-                            <div class="catagory-button">
-                                <a href="shop-cart.html" class="theme-btn-2"><i class="far fa-shopping-basket"></i>Add To
-                                    Cart</a>
-                            </div>
-                            <div class="info-price d-flex align-items-center justify-content-center">
-                                <p>-5%</p>
-                                <h6>$30.52</h6>
-                                <span>$28.52</span>
-                            </div>
-                            <h4>
-                                <a href="shop-single.html">ruti with chiken</a>
-                            </h4>
-                            <div class="star">
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star text-white"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".7s">
-                    <div class="catagory-product-card-2 text-center">
-                        <div class="icon">
-                            <a href="shop-cart.html"><i class="far fa-heart"></i></a>
-                        </div>
-                        <div class="catagory-product-image">
-                            <img src="{{ asset('kebab') }}/img/food/grilled-2.png" alt="product-img">
-                        </div>
-                        <div class="catagory-product-content">
-                            <div class="catagory-button">
-                                <a href="shop-cart.html" class="theme-btn-2"><i class="far fa-shopping-basket"></i>Add To
-                                    Cart</a>
-                            </div>
-                            <div class="info-price d-flex align-items-center justify-content-center">
-                                <p>-5%</p>
-                                <h6>$30.52</h6>
-                                <span>$28.52</span>
-                            </div>
-                            <h4>
-                                <a href="shop-single.html">grilled chiken</a>
-                            </h4>
-                            <div class="star">
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star text-white"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".8s">
-                    <div class="catagory-product-card-2 text-center">
-                        <div class="icon">
-                            <a href="shop-cart.html"><i class="far fa-heart"></i></a>
-                        </div>
-                        <div class="catagory-product-image">
-                            <img src="{{ asset('kebab') }}/img/food/delicious-burger.png" alt="product-img">
-                        </div>
-                        <div class="catagory-product-content">
-                            <div class="catagory-button">
-                                <a href="shop-cart.html" class="theme-btn-2"><i class="far fa-shopping-basket"></i>Add To
-                                    Cart</a>
-                            </div>
-                            <div class="info-price d-flex align-items-center justify-content-center">
-                                <p>-5%</p>
-                                <h6>$30.52</h6>
-                                <span>$28.52</span>
-                            </div>
-                            <h4>
-                                <a href="shop-single.html">delicious burger</a>
-                            </h4>
-                            <div class="star">
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star"></span>
-                                <span class="fas fa-star text-white"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div> --}}
-            </div>
-            <div class="catagory-button text-center pt-4 wow fadeInUp" data-wow-delay=".3s">
-                <a href="{{ route('menu') }}" class="theme-btn">
-                    <span class="button-content-wrapper d-flex align-items-center">
-                        <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                        <span class="button-text">Lihat lainnya</span>
-                    </span>
-                </a>
             </div>
         </div>
-    </section>
 
-    <!-- Food Comboo Section Start -->
-    {{-- <section class="food-comboo-section fix bg-cover section-padding"
-        style="background-image: url('kebab/img/bg-image/bg.jpg');">
-        <div class="drinks-shape">
-            <img src="{{ asset('kebab') }}/img/shape/drinks.png" alt="shape-img">
-        </div>
-        <div class="container">
-            <div class="comboo-wrapper">
-                <div class="row align-items-center">
-                    <div class="col-xl-6">
-                        <div class="food-comboo-content">
-                            <div class="section-title">
-                                <span class="wow fadeInUp">crispy, every bite taste</span>
-                                <h2 class="wow fadeInUp" data-wow-delay=".3s">
-                                    trending Food combo
-                                    offer less <span>20%</span>
-                                </h2>
-                            </div>
-                            <p class="wow fadeInUp" data-wow-delay=".5s">
-                                A team of dreamers and doers building unique interactive music and art festivals.
-                            </p>
-                            <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                                <button class="nav-link wow fadeInUp" data-wow-delay=".3s" id="nav-home-tab"
-                                    data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab"
-                                    aria-controls="nav-home" aria-selected="true">
-                                    <span class="food-comboo-list">
-                                        <span class="offer-image">
-                                            <img src="{{ asset('kebab') }}/img/offer/chicken.png" alt="img">
-                                        </span>
-                                        <span class="comboo-title">
-                                            30% off 4pcs hot crispy & 8 pcs wing
-                                        </span>
-                                    </span>
-                                </button>
-                                <button class="nav-link active wow fadeInUp" data-wow-delay=".5s" id="nav-profile-tab"
-                                    data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab"
-                                    aria-controls="nav-profile" aria-selected="false">
-                                    <span class="food-comboo-list">
-                                        <span class="offer-image">
-                                            <img src="{{ asset('kebab') }}/img/offer/pizza.png" alt="img">
-                                        </span>
-                                        <span class="comboo-title">
-                                            20% off tasty pizza with drink
-                                        </span>
-                                    </span>
-                                </button>
-                                <button class="nav-link wow fadeInUp" data-wow-delay=".7s" id="nav-contact-tab"
-                                    data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab"
-                                    aria-controls="nav-contact" aria-selected="false">
-                                    <span class="food-comboo-list">
-                                        <span class="offer-image">
-                                            <img src="{{ asset('kebab') }}/img/offer/burger.png" alt="img">
-                                        </span>
-                                        <span class="comboo-title">
-                                            2pcs humbergur with drinks & sauce
-                                        </span>
-                                    </span>
-                                </button>
+        <!-- Featured Products Wrapper-->
+        {{-- <div class="featured-products-wrapper py-3">
+            <div class="container">
+                <div class="section-heading d-flex align-items-center justify-content-between dir-rtl">
+                    <h6>Featured Products</h6><a class="btn btn-sm btn-light" href="featured-products.html">View all<i
+                            class="ms-1 ti ti-arrow-right"></i></a>
+                </div>
+                <div class="row g-2">
+                    <!-- Featured Product Card-->
+                    <div class="col-4">
+                        <div class="card featured-product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge badge-warning custom-badge"><i
+                                        class="ti ti-star-filled"></i></span>
+                                <div class="product-thumbnail-side">
+                                    <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                            src="{{ asset('kebab') }}/img/product/14.png" alt=""></a>
+                                </div>
+                                <div class="product-description">
+                                    <!-- Product Title --><a class="product-title d-block" href="single-product.html">Blue
+                                        Skateboard</a>
+                                    <!-- Price -->
+                                    <p class="sale-price">$39<span>$89</span></p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-6">
-                        <div class="tab-content" id="nav-tab-Content">
-                            <div class="tab-pane fade show active" id="nav-home" role="tabpanel"
-                                aria-labelledby="nav-home-tab">
-                                <div class="comboo-image bg-cover"
-                                    style="background-image: url('kebab/img/banner/comboo-bg.jpg');">
-                                    <div class="pizza-text">
-                                        <img src="{{ asset('kebab') }}/img/shape/combo-pizza-text.png" alt="shape-img">
-                                    </div>
-                                    <div class="pizza-image">
-                                        <img src="{{ asset('kebab') }}/img/food/big-pizza.png" alt="food-img">
-                                    </div>
-                                    <div class="offer-shape">
-                                        <img src="{{ asset('kebab') }}/img/offer/50percent-off-2.png" alt="shape-img">
-                                    </div>
-                                    <div class="vegetable-shape">
-                                        <img src="{{ asset('kebab') }}/img/shape/vegetable.png" alt="shape-img">
-                                    </div>
+                    <!-- Featured Product Card-->
+                    <div class="col-4">
+                        <div class="card featured-product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge badge-warning custom-badge"><i
+                                        class="ti ti-star-filled"></i></span>
+                                <div class="product-thumbnail-side">
+                                    <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                            src="{{ asset('kebab') }}/img/product/15.png" alt=""></a>
+                                </div>
+                                <div class="product-description">
+                                    <!-- Product Title --><a class="product-title d-block"
+                                        href="single-product.html">Travel Bag</a>
+                                    <!-- Price -->
+                                    <p class="sale-price">$14.7<span>$21</span></p>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="nav-profile" role="tabpanel"
-                                aria-labelledby="nav-profile-tab">
-                                <div class="comboo-image bg-cover"
-                                    style="background-image: url('kebab/img/banner/comboo-bg.jpg');">
-                                    <div class="pizza-text">
-                                        <img src="{{ asset('kebab') }}/img/shape/combo-pizza-text.png" alt="shape-img">
-                                    </div>
-                                    <div class="pizza-image">
-                                        <img src="{{ asset('kebab') }}/img/food/big-pizza.png" alt="food-img">
-                                    </div>
-                                    <div class="offer-shape">
-                                        <img src="{{ asset('kebab') }}/img/offer/50percent-off-2.png" alt="shape-img">
-                                    </div>
-                                    <div class="vegetable-shape">
-                                        <img src="{{ asset('kebab') }}/img/shape/vegetable.png" alt="shape-img">
-                                    </div>
+                        </div>
+                    </div>
+                    <!-- Featured Product Card-->
+                    <div class="col-4">
+                        <div class="card featured-product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge badge-warning custom-badge"><i
+                                        class="ti ti-star-filled"></i></span>
+                                <div class="product-thumbnail-side">
+                                    <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                            src="{{ asset('kebab') }}/img/product/16.png" alt=""></a>
+                                </div>
+                                <div class="product-description">
+                                    <!-- Product Title --><a class="product-title d-block"
+                                        href="single-product.html">Cotton T-shirts</a>
+                                    <!-- Price -->
+                                    <p class="sale-price">$3.69<span>$5</span></p>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="nav-contact" role="tabpanel"
-                                aria-labelledby="nav-contact-tab">
-                                <div class="comboo-image bg-cover"
-                                    style="background-image: url('kebab/img/banner/comboo-bg.jpg');">
-                                    <div class="pizza-text">
-                                        <img src="{{ asset('kebab') }}/img/shape/combo-pizza-text.png" alt="shape-img">
-                                    </div>
-                                    <div class="pizza-image">
-                                        <img src="{{ asset('kebab') }}/img/food/big-pizza.png" alt="food-img">
-                                    </div>
-                                    <div class="offer-shape">
-                                        <img src="{{ asset('kebab') }}/img/offer/50percent-off-2.png" alt="shape-img">
-                                    </div>
-                                    <div class="vegetable-shape">
-                                        <img src="{{ asset('kebab') }}/img/shape/vegetable.png" alt="shape-img">
-                                    </div>
+                        </div>
+                    </div>
+                    <!-- Featured Product Card-->
+                    <div class="col-4">
+                        <div class="card featured-product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge badge-warning custom-badge"><i
+                                        class="ti ti-star-filled"></i></span>
+                                <div class="product-thumbnail-side">
+                                    <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                            src="{{ asset('kebab') }}/img/product/21.png" alt=""></a>
+                                </div>
+                                <div class="product-description">
+                                    <!-- Product Title --><a class="product-title d-block" href="single-product.html">ECG
+                                        Rice Cooker</a>
+                                    <!-- Price -->
+                                    <p class="sale-price">$9.33<span>$13</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Featured Product Card-->
+                    <div class="col-4">
+                        <div class="card featured-product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge badge-warning custom-badge"><i
+                                        class="ti ti-star-filled"></i></span>
+                                <div class="product-thumbnail-side">
+                                    <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                            src="{{ asset('kebab') }}/img/product/20.png" alt=""></a>
+                                </div>
+                                <div class="product-description">
+                                    <!-- Product Title --><a class="product-title d-block"
+                                        href="single-product.html">Beauty Cosmetics</a>
+                                    <!-- Price -->
+                                    <p class="sale-price">$5.99<span>$8</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Featured Product Card-->
+                    <div class="col-4">
+                        <div class="card featured-product-card">
+                            <div class="card-body">
+                                <!-- Badge--><span class="badge badge-warning custom-badge"><i
+                                        class="ti ti-star-filled"></i></span>
+                                <div class="product-thumbnail-side">
+                                    <!-- Thumbnail --><a class="product-thumbnail d-block" href="single-product.html"><img
+                                            src="{{ asset('kebab') }}/img/product/19.png" alt=""></a>
+                                </div>
+                                <div class="product-description">
+                                    <!-- Product Title --><a class="product-title d-block"
+                                        href="single-product.html">Basketball</a>
+                                    <!-- Price -->
+                                    <p class="sale-price">$16<span>$20</span></p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section> --}}
+        </div> --}}
 
-    <!-- Marque Section Start -->
-    <div class="marque-section fix section-padding pt-0 section-bg">
-        <div class="marquee-wrapper text-slider">
-            <div class="marquee-inner to-left">
-                <ul class="marqee-list d-flex">
-                    <li class="marquee-item">
-                        <span class="text-slider text-color">populer</span><span class="text-slider"></span> <span
-                            class="text-slider text-color">dishes</span>
-                        <span class="text-slider"><img src="{{ asset('kebab') }}/img/icon/burger.png"
-                                alt="icon-img"></span> <span class="text-slider"></span> <span
-                            class="text-slider text-color-2">delicious</span>
-                        <span class="text-slider text-color-2">food</span> <img
-                            src="{{ asset('kebab') }}/img/icon/pizza.png" alt="icon-img"> <span
-                            class="text-slider"></span> <span class="text-slider text-color">populer</span>
-                        <span class="text-slider text-color">dishes</span> <span class="text-slider"></span><span
-                            class="text-slider"><img src="{{ asset('kebab') }}/img/icon/burger.png"
-                                alt="icon-img"></span> <span class="text-slider"></span> <span
-                            class="text-slider text-color-2">delicious</span>
-                        <span class="text-slider text-color">populer</span><span class="text-slider"></span> <span
-                            class="text-slider text-color">dishes</span>
-                        <span class="text-slider"><img src="{{ asset('kebab') }}/img/icon/burger.png"
-                                alt="icon-img"></span> <span class="text-slider"></span> <span
-                            class="text-slider text-color-2">delicious</span>
-                        <span class="text-slider text-color-2">food</span> <img
-                            src="{{ asset('kebab') }}/img/icon/pizza.png" alt="icon-img"> <span
-                            class="text-slider"></span> <span class="text-slider text-color">populer</span>
-                        <span class="text-slider text-color">dishes</span> <span class="text-slider"></span><span
-                            class="text-slider"><img src="{{ asset('kebab') }}/img/icon/burger.png"
-                                alt="icon-img"></span> <span class="text-slider"></span> <span
-                            class="text-slider text-color-2">delicious</span>
-                    </li>
-                </ul>
+        {{-- <div class="pb-3">
+            <div class="container">
+                <div class="section-heading d-flex align-items-center justify-content-between dir-rtl">
+                    <h6>Collections</h6><a class="btn btn-sm btn-light" href="#">
+                        View all<i class="ms-1 ti ti-arrow-right"></i></a>
+                </div>
+                <!-- Collection Slide-->
+                <div class="collection-slide owl-carousel">
+                    <!-- Collection Card-->
+                    <div class="card collection-card"><a href="single-product.html"><img
+                                src="{{ asset('kebab') }}/img/product/17.jpg" alt=""></a>
+                        <div class="collection-title"><span>Women</span><span class="badge bg-danger">9</span></div>
+                    </div>
+                    <!-- Collection Card-->
+                    <div class="card collection-card"><a href="single-product.html"><img
+                                src="{{ asset('kebab') }}/img/product/19.jpg" alt=""></a>
+                        <div class="collection-title"><span>Men</span><span class="badge bg-danger">29</span></div>
+                    </div>
+                    <!-- Collection Card-->
+                    <div class="card collection-card"><a href="single-product.html"><img
+                                src="{{ asset('kebab') }}/img/product/21.jpg" alt=""></a>
+                        <div class="collection-title"><span>Kids</span><span class="badge bg-danger">4</span></div>
+                    </div>
+                    <!-- Collection Card-->
+                    <div class="card collection-card"><a href="single-product.html"><img
+                                src="{{ asset('kebab') }}/img/product/22.jpg" alt=""></a>
+                        <div class="collection-title"><span>Gadget</span><span class="badge bg-danger">11</span></div>
+                    </div>
+                    <!-- Collection Card-->
+                    <div class="card collection-card"><a href="single-product.html"><img
+                                src="{{ asset('kebab') }}/img/product/23.jpg" alt=""></a>
+                        <div class="collection-title"><span>Foods</span><span class="badge bg-danger">2</span></div>
+                    </div>
+                    <!-- Collection Card-->
+                    <div class="card collection-card"><a href="single-product.html"><img
+                                src="{{ asset('kebab') }}/img/product/24.jpg" alt=""></a>
+                        <div class="collection-title"><span>Sports</span><span class="badge bg-danger">5</span></div>
+                    </div>
+                </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 
-    <!-- Choose Us Section Start -->
-    <section class="choose-us fix section-padding pt-0 section-bg">
-        <div class="container">
-            <div class="food-icon-wrapper bg-cover" style="background-image: url('kebab/img/shape/food-shape-2.png');">
-                <div class="row g-4">
-                    <div class="col-md-3 col-12 wow fadeInUp" data-wow-delay=".3s">
-                        <div class="single-food-icon">
-                            <div class="icon">
-                                <i class="flaticon-quality"></i>
-                            </div>
-                            <div class="content">
-                                <h4>super quality food</h4>
-                                {{-- <p>
-                                    A team of dreamers and doers building
-                                    unique interactive music and art
-                                </p> --}}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-12 wow fadeInUp" data-wow-delay=".5s">
-                        <div class="single-food-icon">
-                            <div class="icon">
-                                <i class="flaticon-cooking"></i>
-                            </div>
-                            <div class="content">
-                                <h4>original recipes</h4>
-                                {{-- <p>
-                                    A team of dreamers and doers building
-                                    unique interactive music and art
-                                </p> --}}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-12 wow fadeInUp" data-wow-delay=".7s">
-                        <div class="single-food-icon">
-                            <div class="icon">
-                                <i class="flaticon-fast-delivery"></i>
-                            </div>
-                            <div class="content">
-                                <h4>quick fast delivery</h4>
-                                {{-- <p>
-                                    A team of dreamers and doers building
-                                    unique interactive music and art
-                                </p> --}}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-12 wow fadeInUp" data-wow-delay=".9s">
-                        <div class="single-food-icon">
-                            <div class="icon">
-                                <i class="flaticon-quality"></i>
-                            </div>
-                            <div class="content">
-                                <h4>100% fresh foods</h4>
-                                {{-- <p>
-                                    A team of dreamers and doers building
-                                    unique interactive music and art
-                                </p> --}}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+@section('script')
+    <script>
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        });
 
-    <!-- About Section Start -->
-    {{-- <section class="about-section fix section-padding pt-0 section-bg">
-        <div class="container">
-            <div class="about-wrapper">
-                <div class="row align-items-center">
-                    <div class="col-xl-6 col-lg-6 wow fadeInUp" data-wow-delay=".3s">
-                        <div class="about-image">
-                            <img src="{{ asset('kebab') }}/img/about/burger.png" alt="about-img">
-                            <div class="burger-text">
-                                <img src="{{ asset('kebab') }}/img/about/burger-text.png" alt="shape-img">
-                            </div>
-                            <div class="price">
-                                <h2>$<span class="count">4,99</span></h2>
-                            </div>
-                            <div class="since-text bg-cover"
-                                style="background-image: url('kebab/img/shape/food-shape.png');">
-                                <h3>since /1985</h3>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-6 col-lg-6 mt-5 mt-lg-0">
-                        <div class="about-content">
-                            <div class="section-title">
-                                <span class="wow fadeInUp">about our food</span>
-                                <h2 class="wow fadeInUp" data-wow-delay=".3s">
-                                    Where Quality Meet
-                                    Excellent <span>Service.</span>
-                                </h2>
-                            </div>
-                            <p class="wow fadeInUp" data-wow-delay=".5s">
-                                It's the perfect dining experience where every dish is crafted with fresh, high-quality
-                                Experience quick and efficient service that ensures your food is servead fresh It's the
-                                dining experience where every dish is crafted with fresh, high-quality ingredients
-                            </p>
-                            <div class="icon-area">
-                                <div class="icon-items d-flex wow fadeInUp" data-wow-delay=".3s">
-                                    <div class="icon">
-                                        <i class="flaticon-quality"></i>
-                                    </div>
-                                    <div class="content">
-                                        <h4>super quality food</h4>
-                                        <p>
-                                            A team of dreamers and doers build
-                                            unique interactive music and art
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="icon-items d-flex wow fadeInUp" data-wow-delay=".5s">
-                                    <div class="icon">
-                                        <i class="flaticon-reputation"></i>
-                                    </div>
-                                    <div class="content">
-                                        <h4>well reputation</h4>
-                                        <p>
-                                            A team of dreamers and doers build
-                                            unique interactive music and art
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="info-area d-flex align-items-center">
-                                <a href="about.html" class="theme-btn wow style-line-height fadeInUp"
-                                    data-wow-delay=".3s">more about us</a>
-                                <div class="info-content wow fadeInUp" data-wow-delay=".5s">
-                                    <span>BRENDON GARREY</span>
-                                    <h6>Customer’s experience is our highest priority.</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> --}}
+        $(document).ready(function() {
 
-    <!-- Food Banner Section Start -->
-    {{-- <section class="food-banner-section fix section-padding section-bg pt-0">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-xl-7 col-lg-9 wow fadeInUp" data-wow-delay=".3s">
-                    <div class="burger-banner-items bg-cover"
-                        style="background-image: url('kebab/img/banner/burger-bg.png');">
-                        <div class="burger-content text-center">
-                            <h3>today</h3>
-                            <h2>special</h2>
-                            <h4><a href="shop.html" class="text-white">beef <span>burger</span></a></h4>
-                            <a href="shop-single.html" class="theme-btn mt-4">
-                                <span class="button-content-wrapper d-flex align-items-center">
-                                    <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                                    <span class="button-text">order now</span>
-                                </span>
-                            </a>
-                        </div>
-                        <div class="burger-image">
-                            <img src="{{ asset('kebab') }}/img/food/big-burger.png" alt="food-img">
-                        </div>
-                        <div class="text-shape">
-                            <img src="{{ asset('kebab') }}/img/shape/pizza-text-2.png" alt="shape-img">
-                        </div>
-                        <div class="burger-text">
-                            <img src="{{ asset('kebab') }}/img/shape/burger-text.png" alt="shape-img">
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-5 col-lg-9 mt-5 mt-xl-0 wow fadeInUp" data-wow-delay=".5s">
-                    <div class="single-offer-items style-2 bg-cover"
-                        style="background-image: url('kebab/img/banner/pepsi-bg.png');">
-                        <div class="offer-content">
-                            <h5>crispy, every bite taste</h5>
-                            <h3>
-                                FASH FOOD <br>
-                                MEAL
-                            </h3>
-                            <p>
-                                The mouth-watering aroma of <br>
-                                sizzling burgers
-                            </p>
-                            <a href="shop-single.html" class="theme-btn mt-4">
-                                <span class="button-content-wrapper d-flex align-items-center">
-                                    <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                                    <span class="button-text">order now</span>
-                                </span>
-                            </a>
-                        </div>
-                        <div class="offer-img">
-                            <img src="{{ asset('kebab') }}/img/offer/50percent-off-3.png" alt="shape-img">
-                        </div>
-                        <div class="roller-box">
-                            <img src="{{ asset('kebab') }}/img/food/roller-box.png" alt="food-img">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> --}}
+        });
+    </script>
+@endsection
 
-    <!-- KFC Banner Section Start -->
-    {{-- <section class="kfc-banner fix bg-cover section-padding" style="background-image: url('kebab/img/bg-image/bg.jpg');">
-        <div class="kfc-wrapper">
-            <div class="container-fluid">
-                <div class="row justify-content-between">
-                    <div class="col-lg-5">
-                        <div class="kfc-image-items bg-cover"
-                            style="background-image: url('kebab/img/banner/kfc-bg.png');">
-                            <div class="kfc-image">
-                                <img src="{{ asset('kebab') }}/img/food/kfc.png" alt="food-img">
-                            </div>
-                            <div class="offer-shape">
-                                <img src="{{ asset('kebab') }}/img/offer/50percent-off-2.png" alt="shape-img">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="kfc-content text-center">
-                            <div class="section-title">
-                                <span class="wow fadeInUp">crispy, every bite taste</span>
-                                <h2 class="wow fadeInUp" data-wow-delay=".3s">
-                                    kfc chiken hot <br>
-                                    wing & french fries
-                                </h2>
-                            </div>
-                            <p class="mt-3 mt-lg-0 wow fadeInUp" data-wow-delay=".5s">
-                                Wheat tortilla with spicy chicken bites, cheese sauce <br>
-                                tomatoes and soft cheese
-                            </p>
-                            <ul class="countdown-items wow fadeInUp" data-wow-delay=".7s">
-                                <li>
-                                    <span id="day">30</span>
-                                    <p>Days</p>
-                                </li>
-                                <li>
-                                    <span id="Hours">22</span>
-                                    <p class="cont">hours</p>
-                                </li>
-                                <li>
-                                    <span id="Minutes">48</span>
-                                    <p>Min</p>
-                                </li>
-                                <li>
-                                    <span id="Seconds">22</span>
-                                    <p>Sec</p>
-                                </li>
-                            </ul>
-                            <a href="shop-single.html" class="theme-btn mt-5 wow fadeInUp" data-wow-delay=".8s">
-                                <span class="button-content-wrapper d-flex align-items-center">
-                                    <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                                    <span class="button-text">order now</span>
-                                </span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> --}}
-
-    <!-- Testimonial Section Start -->
-    {{-- <section class="testimonial-section fix section-padding section-bg">
-        <div class="burger-shape">
-            <img src="{{ asset('kebab') }}/img/shape/burger-shape-3.png" alt="burger-shape">
-        </div>
-        <div class="fry-shape">
-            <img src="{{ asset('kebab') }}/img/shape/fry-shape-2.png" alt="burger-shape">
-        </div>
-        <div class="pizza-shape">
-            <img src="{{ asset('kebab') }}/img/shape/pizzashape.png" alt="burger-shape">
-        </div>
-        <div class="container">
-            <div class="testimonial-wrapper style-responsive">
-                <div class="testimonial-items text-center">
-                    <div class="swiper testimonial-content-slider">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide">
-                                <div class="testimonial-content">
-                                    <div class="client-info">
-                                        <h4>Piter Bowman</h4>
-                                        <h5>Business CEO & co founder</h5>
-                                    </div>
-                                    <h3>
-                                        “Thank you for dinner last night. It was amazing!! I have
-                                        say it’s the best meal I have had in quite some time.
-                                        will definitely be seeing more eating next year.”
-                                    </h3>
-                                    <div class="star">
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="testimonial-content">
-                                    <div class="client-info">
-                                        <h4>Piter Bowman</h4>
-                                        <h5>Business CEO & co founder</h5>
-                                    </div>
-                                    <h3>
-                                        “Thank you for dinner last night. It was amazing!! I have
-                                        say it’s the best meal I have had in quite some time.
-                                        will definitely be seeing more eating next year.”
-                                    </h3>
-                                    <div class="star">
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="testimonial-content">
-                                    <div class="client-info">
-                                        <h4>Piter Bowman</h4>
-                                        <h5>Business CEO & co founder</h5>
-                                    </div>
-                                    <h3>
-                                        “Thank you for dinner last night. It was amazing!! I have
-                                        say it’s the best meal I have had in quite some time.
-                                        will definitely be seeing more eating next year.”
-                                    </h3>
-                                    <div class="star">
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                        <span class="fas fa-star"></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper testimonial-image-slider">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide">
-                                <div class="client-image-item">
-                                    <div class="client-img bg-cover"
-                                        style="background-image: url('kebab/img/client/01.jpg')"></div>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="client-image-item">
-                                    <div class="client-img bg-cover"
-                                        style="background-image: url('kebab/img/client/02.jpg')"></div>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="client-image-item">
-                                    <div class="client-img bg-cover"
-                                        style="background-image: url('kebab/img/client/03.jpg')"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> --}}
-
-    <!-- Main Cta Banner Section Start -->
-    <section class="main-cta-banner section-padding pt-0">
-        <div class="container">
-            <div class="main-cta-banner-wrapper bg-cover mt-10"
-                style="background-image: url('kebab/img/banner/main-cta-bg.jpg');">
-                <div class="section-title">
-                    <span class="theme-color-3 wow fadeInUp">Surganya Ngebab!</span>
-                    <h2 class="text-white wow fadeInUp" data-wow-delay=".3s">
-                        Program <br>
-                        <span class="theme-color-3">Order Online</span><br>Ambil Ditempat
-                    </h2>
-                </div>
-                <a href="" class="theme-btn bg-white mt-4 mt-md-0 wow fadeInUp" data-wow-delay=".5s">
-                    <span class="button-content-wrapper d-flex align-items-center">
-                        <span class="button-icon"><i class="flaticon-delivery"></i></span>
-                        <span class="button-text">Order Online</span>
-                    </span>
-                </a>
-                <div class="arrow-shape">
-                    <img src="{{ asset('kebab') }}/img/shape/arrow-shape.png" alt="shape-img">
-                </div>
-                <div class="delivery-man">
-                    <img src="{{ asset('img') }}/cooking.png" alt="img">
-                </div>
-                <div class="frame-shape">
-                    <img src="{{ asset('kebab') }}/img/shape/frame.png" alt="shape-img">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Booking Section Start -->
-    <section class="booking-section fix section-padding bg-cover"
-        style="background-image: url('kebab/img/banner/main-bg.jpg');">
-        <div class="container">
-            <div class="booking-wrapper style-responsive section-padding pb-0">
-                <div class="row justify-content-between align-items-center">
-                    <div class="col-12">
-                        <div class="booking-content">
-                            <div class="section-title">
-                                <span class="wow fadeInUp">Surganya Ngebab!</span>
-                                <h2 class="text-white wow fadeInUp" data-wow-delay=".3s">
-                                    Punya pertanyaan? <br>
-                                    Masukan, Kritik dan Saran?
-                                </h2>
-                            </div>
-                            <div class="icon-items d-flex align-items-center wow fadeInUp" data-wow-delay=".5s">
-                                <div class="icon">
-                                    <i class="flaticon-phone-call-2"></i>
-                                </div>
-                                <div class="content">
-                                    <h5>24/7 Support center</h5>
-                                    <h3><a href="https://wa.me/6285651077183">0856 5107 7183</a></h3>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {{-- <div class="col-lg-5 mt-5 mt-lg-0 wow fadeInUp" data-wow-delay=".4s">
-                        <div class="booking-contact bg-cover"
-                            style="background-image: url('kebab/img/shape/booking-shape.png');">
-                            <h4 class="text-center text-white">create an reservation</h4>
-                            <div class="booking-items">
-                                <div class="form-clt">
-                                    <div class="nice-select" tabindex="0">
-                                        <span class="current">
-                                            no of person
-                                        </span>
-                                        <ul class="list">
-                                            <li data-value="1" class="option selected">
-                                                no of person
-                                            </li>
-                                            <li data-value="1" class="option">
-                                                no of person
-                                            </li>
-                                            <li data-value="1" class="option">
-                                                no of person
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="form-clt">
-                                    <input type="text" name="number" id="number" placeholder="phone number">
-                                    <div class="icon">
-                                        <i class="fas fa-phone"></i>
-                                    </div>
-                                </div>
-                                <div class="form-clt">
-                                    <input type="date" id="calendar" name="calendar">
-                                </div>
-                                <div class="form-clt">
-                                    <a href="reservation.html" class="theme-btn bg-yellow">
-                                        booking now
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div> --}}
-                </div>
-            </div>
-        </div>
-    </section>
 @endsection
